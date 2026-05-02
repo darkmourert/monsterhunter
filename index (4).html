@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Monster Wiki Troll</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0a0a0a;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: red;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: #1e1e1e;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+    <h1>Monster Wiki</h1>
+    <p>Digite a senha</p>
+    <input type="password" id="senha" placeholder="Senha">
+    <br>
+    <button onclick="login()">Entrar</button>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+    <h1>📖 Wiki de Monstros</h1>
+
+    <button onclick="troll()">Modo Hardcore</button>
+
+    <div class="card">
+        <h2>🐉 Rathalos</h2>
+        <p>Localização: Vulcão</p>
+    </div>
+
+    <div class="card">
+        <h2>🐸 Sapo Supremo</h2>
+        <p>Localização: Banheiro às 3 da manhã</p>
+    </div>
+
+    <div class="card">
+        <h2>🍕 Dragão da Pizza</h2>
+        <p>Localização: Cozinha quando sua mãe chama</p>
+    </div>
+</div>
+
+<script>
+
+// LOGIN
+function login() {
+    let senha = document.getElementById("senha").value;
+
+    if (senha === "1111") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").classList.remove("hidden");
+    } else {
+        iniciarCrash();
+    }
+}
+
+// BOTÃO TROLL
+function troll() {
+    alert("Modo Hardcore ativado 😈");
+    document.body.style.transform = "rotate(180deg)";
+}
+
+// CONTAGEM REGRESSIVA
+function iniciarCrash() {
+
+    document.body.innerHTML = `
+        <h1 style="color:red;">⚠️ SISTEMA COMPROMETIDO ⚠️</h1>
+        <h2 id="contador" style="font-size:50px;">5</h2>
+        <p>Falha crítica detectada...</p>
+    `;
+
+    let tempo = 5;
+
+    let contagem = setInterval(() => {
+        tempo--;
+        document.getElementById("contador").innerText = tempo;
+
+        document.body.style.background =
+            Math.random() > 0.5 ? "black" : "darkred";
+
+        document.body.style.transform =
+            "translate(" + (Math.random()*20-10) + "px," +
+            (Math.random()*20-10) + "px)";
+
+        if (tempo <= 0) {
+            clearInterval(contagem);
+            crashTotal();
+        }
+
+    }, 1000);
+}
+
+// CRASH FINAL
+function crashTotal() {
+
+    document.body.innerHTML = `
+        <h1 style="color:red; font-size:40px;">💀 ERRO FATAL 💀</h1>
+        <p>Sistema destruído...</p>
+        <p>Código: MONSTER_666</p>
+    `;
+
+    document.body.style.pointerEvents = "none";
+
+    // glitch extremo
+    setInterval(() => {
+        document.body.style.transform = `
+            translate(${Math.random()*100-50}px, ${Math.random()*100-50}px)
+            rotate(${Math.random()*30-15}deg)
+            scale(${1 + Math.random()*0.8})
+        `;
+    }, 10);
+
+    // piscando
+    setInterval(() => {
+        document.body.style.background =
+            Math.random() > 0.5 ? "black" : "red";
+    }, 20);
+
+    // spam visual
+    setInterval(() => {
+        let e = document.createElement("div");
+        e.innerText = "ERRO CRÍTICO";
+        e.style.position = "absolute";
+        e.style.top = Math.random()*100 + "%";
+        e.style.left = Math.random()*100 + "%";
+        e.style.color = "white";
+        document.body.appendChild(e);
+    }, 10);
+
+    // logs
+    setInterval(() => {
+        console.error("💀 SISTEMA QUEBRADO 💀");
+    }, 50);
+
+    // ativa loop infinito seguro
+    loopInfinitoSeguro();
+}
+
+// LOOP INFINITO SEGURO
+function loopInfinitoSeguro() {
+
+    function flood() {
+
+        for (let i = 0; i < 50; i++) {
+            let e = document.createElement("div");
+            e.innerText = "💀";
+            e.style.position = "absolute";
+            e.style.top = Math.random()*100 + "%";
+            e.style.left = Math.random()*100 + "%";
+            e.style.fontSize = "20px";
+            document.body.appendChild(e);
+        }
+
+        requestAnimationFrame(flood);
+    }
+
+    flood();
+}
+
+</script>
+
+</body>
+</html>
